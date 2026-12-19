@@ -4,12 +4,6 @@
       "nom": "Restaurant",
       "activites": [
         {
-          "nom": "Restaurant Da Rocca",
-          "description": "Viande",
-          "urls": {},
-          "photo": "/IMG_activite/da_rocca.jpg"
-        },
-        {
           "nom": "U Grill",
           "description": "Grillades",
           "urls": {
@@ -27,7 +21,7 @@
           "photo": "/IMG_activite/le_figuier.jpg"
         },
         {
-          "nom": "Le restaurant les Amis",
+          "nom": "Frescu & Casanu",
           "description": "Pizzeria",
           "urls": {
             "instagram": "https://www.instagram.com/restaurant_les_amis/"
@@ -171,7 +165,7 @@
       "nom": "Sensations",
       "activites": [
         {
-          "nom": "Jet Loc",
+          "nom": "Extrême Sud Aventure",
           "description": "Jet ski et activités nautiques",
           "urls": {
             "instagram": "https://www.instagram.com/extreme_sud_aventure/",
