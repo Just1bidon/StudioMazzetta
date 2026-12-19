@@ -1,4 +1,3 @@
-import React, { useEffect, useRef, useState } from "react";
 import GridPhotos from "./GridPhotos";
 import { amita } from "../fonts";
 
@@ -7,7 +6,7 @@ type CardInfosProps = {
   description: string;
   photos: string[];
   shouldHighlightFirstWord: boolean;
-  barHeight?: number;
+  barHeight: number;
 };
 
 export default function CardInfos({
@@ -18,29 +17,12 @@ export default function CardInfos({
   barHeight,
 }: CardInfosProps) {
   const words = title.split(" ");
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [computedHeight, setComputedHeight] = useState<number>(0);
-
-  useEffect(() => {
-    if (contentRef.current) {
-      setComputedHeight(contentRef.current.clientHeight);
-    }
-  }, []);
 
   return (
-    <div
-      className="relative w-min xl:w-[1225px] py-[25px] px-6 xl:px-[50px] flex flex-col lg:flex-row gap-[20px] xl:gap-[50px]"
-      ref={contentRef}
-    >
+    <div className="relative w-min xl:w-[1225px] py-[25px] px-6 xl:px-[50px] flex flex-col lg:flex-row gap-[20px] xl:gap-[50px]">
       <div
         className="absolute top-0 left-0 bg-[#243662] w-2 transform -translate-x-6 translate-y-2"
-        style={{
-          height: barHeight
-            ? barHeight
-            : computedHeight
-            ? `${computedHeight}px`
-            : "auto",
-        }}
+        style={{ height: barHeight }}
       ></div>
       <div className="xl:w-[460px]">
         <h2

@@ -35,7 +35,7 @@ export default function CardLarge({
   return (
     <section
       className={`w-full xl:w-[1225px] rounded-xl bg-white shadow-md overflow-hidden flex flex-col-reverse items-center lg:min-h-[430px] lg:flex-row lg:items-stretch lg:gap-[15px] lg:rounded-none lg:bg-transparent lg:shadow-none ${
-        reverse && "lg:flex-row-reverse"
+        reverse ? "lg:flex-row-reverse" : ""
       }`}
     >
       {/* Texte */}
@@ -59,7 +59,12 @@ export default function CardLarge({
         </div>
 
         <div className="mt-6 lg:mt-auto">
-          <Button label={buttonLabel} url={buttonUrl} external={external} />
+          <Button
+            label={buttonLabel}
+            url={buttonUrl}
+            external={external}
+            ariaLabel={`${buttonLabel} : ${title}`}
+          />
         </div>
       </div>
 

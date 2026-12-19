@@ -3,18 +3,19 @@ import Image from "next/image";
 
 export default function ContactPage() {
   return (
-    <main className="flex flex-col items-center">
+    <div className="flex flex-col items-center">
       <div className="hidden lg:block absolute bottom-[-50px] top-[-50px] lg:right-0 -z-10 bg-[#F8F9FC] lg:w-1/2 lg:h-[calc(100%-20px)] transition-all duration-500 ease-in-out">
         <Image
           src="/IMG_landscape/Porto-Vecchio/PortoVecchio10.JPG"
           alt="Fond de contact"
-          layout="fill"
+          fill
+          sizes="100vw"
           className="object-cover filter brightness-50 blur-sm scale-110 transition-all duration-500 ease-in-out"
         />
       </div>
 
       {/* Fond blanc incliné */}
-      <div className="absolute -z-5 bg-[#F8F9FC] w-[50px] lg:w-[200px] h-[1500px] lg:h-screen top-0 rotate-90 lg:rotate-3 left-[33%] azerty:left-[38%] -translate-y-44 lg:translate-y-0 transition-all duration-500 ease-in-out"></div>
+      <div className="absolute bg-[#F8F9FC] w-[50px] lg:w-[200px] h-[1500px] lg:h-screen top-0 rotate-90 lg:rotate-3 left-[33%] azerty:left-[38%] -translate-y-44 lg:translate-y-0 transition-all duration-500 ease-in-out"></div>
 
       <div className="relative flex flex-col items-center px-10 pt-16 sm:p-16">
         <div className="w-full lg:w-[1225px] max-w-6xl lg:flex justify-center items-center gap-[40px] azerty:gap-[200px] transition-all duration-500 ease-in-out">
@@ -117,6 +118,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

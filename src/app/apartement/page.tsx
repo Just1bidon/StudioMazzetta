@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { amita } from "../fonts";
 import CardQuote from "../component/CardQuote";
@@ -7,6 +5,7 @@ import EquipmentCard from "../component/CardEquipement";
 import CardInfos from "../component/CardInfos+Photos";
 import CheckItem from "../component/CheckItem";
 import Button from "../component/Button";
+import { AIRBNB_URL } from "../constants";
 
 export default function Home() {
   // definition des variables
@@ -134,13 +133,14 @@ export default function Home() {
   ];
 
   return (
-    <main className="flex flex-col items-center min-h-screen gap-[190px]">
+    <div className="flex flex-col items-center min-h-screen gap-[190px]">
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
           src="/IMG_appart/IMG_3666.jpg"
           alt="image de l'appartement"
           width={1920}
           height={1080}
+          priority
           className="object-cover w-full h-full filter brightness-50 blur-sm scale-110"
         />
       </div>
@@ -160,16 +160,12 @@ export default function Home() {
           subtitle="Le studio de vos vacances"
           quote={`Bienvenue dans notre charmant studio de 32m², classé 3 étoiles, idéalement situé à seulement 1 km du centre-ville de Porto-Vecchio.\nConstruit en décembre 2021, ce logement moderne et climatisé offre tout le confort nécessaire pour un séjour agréable. Vous profiterez d'une vue imprenable sur les montagnes environnantes et serez à proximité des magnifiques plages de Santa Giulia et Palombaggia, accessibles en quelques minutes en voiture.\nAvec un emplacement pratique à 2,2 km du port de commerce, 21 km de l'aéroport de Figari et 27 km de Bonifacio, notre studio est le point de départ parfait pour explorer la beauté de la Corse.`}
           quote2={`Studio 32m², 3 étoiles, à 1 km du centre-ville de Porto-Vecchio 🏠✨\nConstruit en décembre 2021, ce logement moderne et climatisé offre une vue magnifique sur les montagnes 🌄.\nÀ quelques minutes en voiture des plages de Santa Giulia et Palombaggia 🏖️.`}
-          // phone="06 22 54 32 81"
-          // email="studio.mazzetta2a@gmail.com"
-          // photoUrl="/Proprietaire.jpeg"
-          // author="Le Petit Prince"
         />
       </div>
       <div>
-        <p className={`${amita.className} text-[26px] sm:text-[32px] mb-8 p-4`}>
+        <h2 className={`${amita.className} text-[26px] sm:text-[32px] mb-8 p-4`}>
           Equipement de l’appartement
-        </p>
+        </h2>
         <div className="w-full max-w-[1225px] flex max-sm:flex-col sm:flex-wrap sm:justify-center gap-6">
           {equipmentList.map((equipment, index) => (
             <EquipmentCard
@@ -245,12 +241,12 @@ export default function Home() {
         <div className="w-full flex justify-center">
           <Button
             label="Réserver"
-            url="https://www.airbnb.fr/rooms/560810265883629716?source_impression_id=p3_1723829287_P3xgAxwBvVUbLd2Q"
+            url={AIRBNB_URL}
             external={true}
           />
         </div>
       </div>
       <div></div>
-    </main>
+    </div>
   );
 }

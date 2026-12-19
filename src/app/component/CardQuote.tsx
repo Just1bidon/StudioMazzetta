@@ -26,18 +26,18 @@ export default function CardQuote({
     <div className="w-full xl:w-[1225px] bg-white py-8 sm:py-4 xl:py-[30px] px-4 md:px-[100px] lg:px-[30px] xl:px-[100px] rounded-lg shadow-md flex justify-center items-center md:gap-12 xl:gap-36">
       <div
         className={`flex flex-col justify-between ${
-          photoUrl ? "w-3/7" : "w-full"
+          photoUrl ? "" : "w-full"
         }`}
       >
         {/* Title */}
         <h2 className={`${amita.className} text-3xl mb-1`}>{title}</h2>
         {/* Subtitle */}
-        <h3 className="text-[#243662] italic mb-3 xl:mb-8">{subtitle}</h3>
+        <p className="text-[#243662] italic mb-3 xl:mb-8">{subtitle}</p>
         {/* Quote */}
         <div className="flex h-min relative">
           <Image
             src="/icons/Guillemet.png"
-            alt="quote-left"
+            alt=""
             width={50}
             height={50}
             className="w-[40px] h-[40px] xl:w-[50px] xl:h-[50px]"
@@ -70,7 +70,7 @@ export default function CardQuote({
           </div>
           <Image
             src="/icons/Guillemet.png"
-            alt="quote-right"
+            alt=""
             width={50}
             height={50}
             className="w-[40px] h-[40px] xl:w-[50px] xl:h-[50px] rotate-180 mt-auto"
@@ -83,7 +83,7 @@ export default function CardQuote({
               <div className="flex items-center mb-2">
                 <Image
                   src="/icons/phone.svg"
-                  alt="phone-icon"
+                  alt=""
                   width={20}
                   height={20}
                 />
@@ -95,7 +95,7 @@ export default function CardQuote({
               <div className="flex items-center">
                 <Image
                   src="/icons/email.svg"
-                  alt="email-icon"
+                  alt=""
                   width={20}
                   height={20}
                 />
@@ -110,7 +110,7 @@ export default function CardQuote({
         <div className="max-lg:hidden w-[200px] xl:w-[312px] xl:h-[400px]">
           <Image
             src={photoUrl}
-            alt="profil photo"
+            alt={`Photo de ${title}`}
             width={312}
             height={400}
             className="object-cover rounded-lg"

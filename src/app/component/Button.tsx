@@ -4,9 +4,10 @@ type ButtonProps = {
   label: string;
   url: string;
   external?: boolean;
+  ariaLabel?: string;
 };
 
-export default function Button({ label, url, external }: ButtonProps) {
+export default function Button({ label, url, external, ariaLabel }: ButtonProps) {
   if (!url) {
     return null;
   }
@@ -17,6 +18,7 @@ export default function Button({ label, url, external }: ButtonProps) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={ariaLabel}
         className="bg-[#243662] text-white font-medium py-2 px-4 rounded w-min"
       >
         {label}
@@ -25,7 +27,11 @@ export default function Button({ label, url, external }: ButtonProps) {
   }
 
   return (
-    <Link href={url} className="bg-[#243662] text-white font-semibold py-2 px-4 rounded w-min">
+    <Link
+      href={url}
+      aria-label={ariaLabel}
+      className="bg-[#243662] text-white font-semibold py-2 px-4 rounded w-min"
+    >
       {label}
     </Link>
   );

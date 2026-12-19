@@ -1,7 +1,7 @@
-import React from "react";
+import type { ReactNode } from "react";
 
 type CheckItemProps = {
-  text: React.ReactNode; // Acceptation des éléments React, permettant d'inclure du texte avec balises
+  text: ReactNode; // Acceptation des éléments React, permettant d'inclure du texte avec balises
 };
 
 export default function CheckItem(props: CheckItemProps) {

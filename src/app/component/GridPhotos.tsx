@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+"use client";
+
+import { useCallback, useState } from "react";
 import Carousel from "./Carousel";
 
 type GridPhotosProps = {
@@ -14,7 +16,7 @@ export default function GridPhotos({ photos }: GridPhotosProps) {
     setShowCarousel(true);
   };
 
-  const closeCarousel = () => setShowCarousel(false);
+  const closeCarousel = useCallback(() => setShowCarousel(false), []);
 
   if (photos.length === 1) {
     return (
@@ -136,7 +138,8 @@ export default function GridPhotos({ photos }: GridPhotosProps) {
               className="w-[145px] h-[145px] flex items-center justify-center bg-[#243662] text-[#FFFFFF] text-[38px] font-medium cursor-pointer"
               onClick={() => openCarousel(3)}
             >
-              +{photos.length - (typeof window !== 'undefined' && window.innerWidth < 768 ? 2 : 3)}
+              <span className="md:hidden">+{photos.length - 2}</span>
+              <span className="max-md:hidden">+{photos.length - 3}</span>
             </div>
           </div>
         </div>

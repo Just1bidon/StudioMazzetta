@@ -22,21 +22,18 @@ interface CategorieActivites {
   activites: Activite[];
 }
 
-function getPlaceholderCount(itemsCount: number, columns: number) {
-  return (columns - (itemsCount % columns)) % columns;
-}
-
 export default function Home() {
   const categories = activities.categories as CategorieActivites[];
 
   return (
-    <main className="flex flex-col items-center min-h-screen">
+    <div className="flex flex-col items-center min-h-screen">
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
           src="/IMG_landscape/Porto-Vecchio/PortoVecchio6.jpeg"
-          alt="image de l'appartement"
+          alt="Paysage de Porto-Vecchio"
           width={1920}
           height={1080}
+          priority
           className="object-cover w-full h-full filter brightness-50 blur-sm scale-110"
         />
       </div>
@@ -100,9 +97,9 @@ export default function Home() {
         </div>
       </div>
       <div className="bg-white max-xl:px-8 xl:w-[1270px] 2xl:w-[1350px] min-h-screen rounded-lg py-16 max-xl:pb-4 mt-[200px] sm:mt-[400px] xl:mt-[200px]">
-        <h1 className={`${amita.className} text-2xl md:text-4xl text-center text-black`}>
+        <h2 className={`${amita.className} text-2xl md:text-4xl text-center text-black`}>
           Les lieux incontournables
-        </h1>
+        </h2>
         <div className="grid grid-cols-1 xl:grid-cols-2 w-full">
           {locationsData.locations.map((location, index) => (
             <LocationDetails
@@ -117,31 +114,18 @@ export default function Home() {
         </div>
       </div>
       <div className="w-full max-w-[1350px] min-h-screen px-4 sm:px-6 lg:px-10 xl:px-12 2xl:px-0 py-12 sm:py-16 mt-20 sm:mt-[140px] xl:mt-[200px]">
-        <h1 className={`${amita.className} text-[34px] sm:text-4xl text-center text-black`}>
+        <h2 className={`${amita.className} text-[34px] sm:text-4xl text-center text-black`}>
           Les activités
-        </h1>
+        </h2>
         {categories.map((categorie) => {
-          const placeholdersSm = getPlaceholderCount(
-            categorie.activites.length,
-            2
-          );
-          const placeholdersLg = getPlaceholderCount(
-            categorie.activites.length,
-            3
-          );
-          const placeholders2xl = getPlaceholderCount(
-            categorie.activites.length,
-            5
-          );
-
           return (
             <div key={categorie.nom} className="mt-10 sm:mt-12">
               <div className="bg-[#243662] w-min max-w-full px-3 py-2 sm:p-2">
-                <h2
+                <h3
                   className={`${amita.className} text-[20px] sm:text-2xl text-white whitespace-nowrap`}
                 >
                   {categorie.nom}
-                </h2>
+                </h3>
               </div>
               <div className="grid justify-items-center grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-5 sm:gap-4 px-0 py-5 sm:px-2 sm:py-4 lg:px-3 xl:px-0 xl:py-4">
                 {categorie.activites.map((activite: Activite, index: number) => (
@@ -155,29 +139,11 @@ export default function Home() {
                     website={activite.urls?.website}
                   />
                 ))}
-                {Array.from({ length: placeholdersSm }).map((_, i: number) => (
-                  <div
-                    key={`${categorie.nom}-placeholder-sm-${i}`}
-                    className="hidden h-0 sm:block lg:hidden"
-                  ></div>
-                ))}
-                {Array.from({ length: placeholdersLg }).map((_, i: number) => (
-                  <div
-                    key={`${categorie.nom}-placeholder-lg-${i}`}
-                    className="hidden h-0 lg:block 2xl:hidden"
-                  ></div>
-                ))}
-                {Array.from({ length: placeholders2xl }).map((_, i: number) => (
-                  <div
-                    key={`${categorie.nom}-placeholder-2xl-${i}`}
-                    className="hidden h-0 2xl:block"
-                  ></div>
-                ))}
               </div>
             </div>
           );
         })}
       </div>
-    </main>
+    </div>
   );
 }

@@ -34,9 +34,9 @@ export default function ActiviteCard({
       <div className="px-3 pb-5 sm:px-0 sm:pb-0">
         {/* Name and Description Section */}
         <div className="text-center mt-4">
-          <h2 className={`${amita.className} text-[20px] font-semibold line-clamp-1`}>
+          <h4 className={`${amita.className} text-[20px] font-semibold line-clamp-1`}>
             {nom}
-          </h2>
+          </h4>
           <p className="text-sm text-[#243762]">{description}</p>
         </div>
 

@@ -6,13 +6,14 @@ import CardQuote from "./component/CardQuote";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center min-h-screen gap-[220px]">
+    <div className="flex flex-col items-center min-h-screen gap-[220px]">
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
           src="/IMG_appart/IMG_3667.jpg"
           alt="image de l'appartement"
           width={1920}
           height={1080}
+          priority
           className="object-cover w-full h-full filter brightness-50 blur-sm scale-110"
         />
       </div>
@@ -45,7 +46,7 @@ export default function Home() {
         />
       </div>
 
-      <div className="w-full h-min flex flex-col justify-betwee items-center gap-[35px] p-4 md:p-24 xl:p-0">
+      <div className="w-full h-min flex flex-col items-center gap-[35px] p-4 md:p-24 xl:p-0">
         <CardLarge
           title="L’appartement"
           imageUrl="/IMG_appart/IMG_3664.jpg"
@@ -91,6 +92,6 @@ export default function Home() {
           author="Le Petit Prince"
         />
       </div>
-    </main>
+    </div>
   );
 }

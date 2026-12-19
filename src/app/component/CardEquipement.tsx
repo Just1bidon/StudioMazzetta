@@ -17,27 +17,17 @@ export default function EquipmentCard({
 }: EquipmentCardProps) {
   return (
     <section className="max-sm:w-full">
-    {/* <section className="max-sm:w-full flex max-sm:flex-col items-center sm:flex-row"> */}
       <div
         className={`w-full flex justify-around ${
           align === "left" ? "flex-row" : "flex-row-reverse"
         }`}
       >
-        {/* Icon à gauche ou droite au format téléphone */}
-        {/* <div className="p-2 rounded-full my-auto">
-          <Image src={iconUrl} alt={`${title}-icon`} width={30} height={30} />
-        </div> */}
         {/* Card */}
         <div className="w-[220px] h-[145px] sm:h-[170px] bg-white shadow-lg rounded-lg py-4 px-6 flex flex-col justify-start">
           <div className="flex justify-between items-start">
-            <h2 className="text-black text-lg font-bold">{title}</h2>
+            <h3 className="text-black text-lg font-bold">{title}</h3>
             <div className="">
-              <Image
-                src={iconUrl}
-                alt={`${title}-icon`}
-                width={30}
-                height={30}
-              />
+              <Image src={iconUrl} alt="" width={30} height={30} />
             </div>
           </div>
           <p className="text-black mt-4 text-sm text-justify">{description}</p>
