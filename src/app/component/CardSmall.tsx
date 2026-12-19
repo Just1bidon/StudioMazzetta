@@ -14,7 +14,7 @@ export default function CardSmall({ title, imageUrl, description }: CardProps) {
     .filter(Boolean);
 
   return (
-    <div className="bg-white flex flex-col items-center rounded-lg shadow-lg p-4 m-4 md:m-0 w-[calc(100%-2rem)] md:w-[335px] h-[430px] md:h-[470px] xl:h-[430px]">
+    <div className="bg-white flex flex-col items-center rounded-lg shadow-lg p-4 m-4 md:m-0 w-[calc(100%-2rem)] md:w-[335px] min-[1024px]:w-[290px] min-[1140px]:w-[335px] h-[430px] md:h-[470px] xl:h-[430px]">
     <h2 className={`${amita.className} w-full text-[28px] mb-2`}>{title}</h2>
       <div className=" rounded-lg mb-4 xl:w-[316px] h-[178px] transform">
         <Image

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 
 type CarouselProps = {
@@ -16,6 +16,7 @@ export default function Carousel({
 }: CarouselProps) {
   const [index, setIndex] = useState(currentIndex);
   const lastIndex = photos.length - 1;
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const goToNext = useCallback(() => {
     setIndex((prevIndex) => Math.min(prevIndex + 1, lastIndex));
@@ -23,6 +24,14 @@ export default function Carousel({
 
   const goToPrev = useCallback(() => {
     setIndex((prevIndex) => Math.max(prevIndex - 1, 0));
+  }, []);
+
+  // À l'ouverture, le focus passe dans la galerie ; à la fermeture, il revient
+  // sur la vignette qui l'a ouverte.
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+    return () => previouslyFocused?.focus();
   }, []);
 
   useEffect(() => {
@@ -33,6 +42,22 @@ export default function Carousel({
         goToPrev();
       } else if (event.key === "Escape") {
         closeCarousel();
+      } else if (event.key === "Tab" && dialogRef.current) {
+        // Garde la tabulation à l'intérieur de la galerie.
+        const buttons = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>("button")
+        );
+        if (buttons.length === 0) return;
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey && (active === first || active === dialogRef.current)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -49,8 +74,11 @@ export default function Carousel({
 
   return (
     <div
-      className="fixed inset-0 bg-white bg-opacity-80 backdrop-blur-md flex justify-center items-center z-50"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 bg-white bg-opacity-80 backdrop-blur-md flex justify-center items-center z-50 outline-none"
       role="dialog"
+      aria-modal="true"
       aria-label="Galerie de photos"
     >
       {/* Croix pour fermer */}
@@ -69,7 +97,7 @@ export default function Carousel({
             src={photos[index]}
             alt={`Photo ${index + 1}`}
             fill
-            sizes="100vw"
+            sizes="(min-width: 1280px) 1024px, 80vw"
             style={{ objectFit: "contain" }}
             className="rounded-lg"
           />

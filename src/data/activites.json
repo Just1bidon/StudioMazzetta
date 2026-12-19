@@ -6,10 +6,8 @@
         {
           "nom": "Restaurant Da Rocca",
           "description": "Viande",
-          "urls": {
-            "instagram": "https://www.instagram.com/restaurant.darocca/"
-          },
-          "photo": "/IMG_activite/da_rocca.png"
+          "urls": {},
+          "photo": "/IMG_activite/da_rocca.jpg"
         },
         {
           "nom": "U Grill",
@@ -17,16 +15,16 @@
           "urls": {
             "instagram": "https://www.instagram.com/u_grill_/"
           },
-          "photo": "/IMG_activite/u_grill.png"
+          "photo": "/IMG_activite/u_grill.jpg"
         },
         {
           "nom": "Le Figuier",
           "description": "Cuisine méditerranéenne",
           "urls": {
             "instagram": "https://www.instagram.com/le_figuier_povo/",
-            "website": "https://figuier.42-9.menu/"
+            "website": "https://www.happymenu.fr/figuier/menu"
           },
-          "photo": "/IMG_activite/le_figuier.png"
+          "photo": "/IMG_activite/le_figuier.jpg"
         },
         {
           "nom": "Le restaurant les Amis",
@@ -34,7 +32,7 @@
           "urls": {
             "instagram": "https://www.instagram.com/restaurant_les_amis/"
           },
-          "photo": "/IMG_activite/restaurant_les_amis.png"
+          "photo": "/IMG_activite/restaurant_les_amis.jpg"
         },
         {
           "nom": "Le Bellagio",
@@ -42,7 +40,7 @@
           "urls": {
             "instagram": "https://www.instagram.com/le_bellagio_porto_vecchio/"
           },
-          "photo": "/IMG_activite/le_bellagio.png"
+          "photo": "/IMG_activite/le_bellagio.jpg"
         },
         {
           "nom": "Le Relais",
@@ -58,14 +56,14 @@
           "urls": {
             "instagram": "https://www.instagram.com/upaviddonu/"
           },
-          "photo": "/IMG_activite/u_paviddonu.png"
+          "photo": "/IMG_activite/u_paviddonu.jpg"
         },
         {
           "nom": "Domaine de Peretti della Rocca",
           "description": "Dégustation de vins",
           "urls": {
-            "instagram": "https://www.instagram.com/domainedeperettidellarocca?igsh=ZGk4d3o0ZGt1ZGV3",
-            "facebook": "https://www.facebook.com/share/18SgDtAgqy/?mibextid=wwXIfr",
+            "instagram": "https://www.instagram.com/domainedeperettidellarocca/",
+            "facebook": "https://www.facebook.com/domainedeperettidellarocca",
             "website": "https://www.deperettidellarocca.com/"
           },
           "photo": "/IMG_activite/domaine_de_peretti_della_rocca.jpg"
@@ -80,10 +78,10 @@
           "description": "Café avec vue",
           "urls": {
             "instagram": "https://www.instagram.com/cafelamarineofficiel/",
-            "website": "https://www.whatiseat.com/fr/menu/cafe-la-marine/",
+            "website": "https://wie.sh/cafe-la-marine/",
             "facebook": "https://www.facebook.com/cafelamarine/"
           },
-          "photo": "/IMG_activite/cafe_la_marine.png"
+          "photo": "/IMG_activite/cafe_la_marine.jpg"
         },
         {
           "nom": "Bar à Vin",
@@ -92,16 +90,16 @@
             "instagram": "https://www.instagram.com/lebaravin.chezjc/",
             "facebook": "https://www.facebook.com/people/Le-Bar-%C3%A0-Vin-chez-JChri/100070893669421/"
           },
-          "photo": "/IMG_activite/bar_a_vin.png"
+          "photo": "/IMG_activite/bar_a_vin.jpg"
         },
         {
           "nom": "À Muschera",
           "description": "Bar à vin, produits corses",
           "urls": {
             "instagram": "https://www.instagram.com/a_muschera_bav/",
-            "website": "https://a-muschera.business.site/"
+            "website": "https://www.a-muschera-restaurant-porto-vecchio.fr/"
           },
-          "photo": "/IMG_activite/a_muschera.png"
+          "photo": "/IMG_activite/a_muschera.jpg"
         },
         {
           "nom": "Bars des Ducs",
@@ -110,7 +108,7 @@
             "instagram": "https://www.instagram.com/galeriedesducs/",
             "website": "https://www.galeriedesducs.fr/"
           },
-          "photo": "/IMG_activite/bar_des_ducs.png"
+          "photo": "/IMG_activite/bar_des_ducs.jpg"
         },
         {
           "nom": "Domaine Costa Rossa",
@@ -133,7 +131,7 @@
             "instagram": "https://www.instagram.com/complexegalaxy/",
             "website": "https://complexe-galaxy.com/"
           },
-          "photo": "/IMG_activite/complexe_galaxy.png"
+          "photo": "/IMG_activite/complexe_galaxy.jpg"
         }
       ]
     },
@@ -147,7 +145,7 @@
             "website": "https://www.spmbonifacio.com/",
             "instagram": "https://www.instagram.com/spmb_bonifacio"
           },
-          "photo": "/IMG_activite/spmb.png"
+          "photo": "/IMG_activite/spmb.jpg"
         },
         {
           "nom": "Croisières Exclusive",
@@ -156,16 +154,16 @@
             "instagram": "https://www.instagram.com/croisiere_exclusive/",
             "website": "https://croisiere-exclusive.fr/"
           },
-          "photo": "/IMG_activite/croisieres_exclusive.png"
+          "photo": "/IMG_activite/croisieres_exclusive.jpg"
         },
         {
           "nom": "Chiocca Croisières",
           "description": "Découvertes maritimes",
           "urls": {
-            "website": "https://www.amour-des-iles.com/croisiere-corse/",
+            "website": "https://www.amour-des-iles.com/",
             "instagram": "https://www.instagram.com/chiocca_croisieres/"
           },
-          "photo": "/IMG_activite/chiocca.png"
+          "photo": "/IMG_activite/chiocca.jpg"
         }
       ]
     },
@@ -176,10 +174,10 @@
           "nom": "Jet Loc",
           "description": "Jet ski et activités nautiques",
           "urls": {
-            "instagram": "https://www.instagram.com/jetlocsantagiulia/",
-            "website": "https://jetski-santa-giulia.fr/"
+            "instagram": "https://www.instagram.com/extreme_sud_aventure/",
+            "website": "https://www.extreme-sud-aventure.com/"
           },
-          "photo": "/IMG_activite/jet_loc.png"
+          "photo": "/IMG_activite/jet_loc.jpg"
         },
         {
           "nom": "Sensations Airlines",
@@ -188,7 +186,7 @@
             "instagram": "https://www.instagram.com/sensationsairlines/",
             "website": "https://www.sensationsairlines.com/"
           },
-          "photo": "/IMG_activite/sensations_airlines.png"
+          "photo": "/IMG_activite/sensations_airlines.jpg"
         }
       ]
     },
@@ -202,7 +200,7 @@
             "instagram": "https://www.instagram.com/equicompliceastaffa/",
             "website": "https://www.equicompliceastaffa.com/"
           },
-          "photo": "/IMG_activite/a_staffa.png"
+          "photo": "/IMG_activite/a_staffa.jpg"
         },
         {
           "nom": "Ranch Villata",
@@ -211,7 +209,7 @@
             "website": "https://www.ranchvillata.fr/",
             "instagram": "https://www.instagram.com/_ranchvillata_/"
           },
-          "photo": "/IMG_activite/ranch_villata.png"
+          "photo": "/IMG_activite/ranch_villata.jpg"
         },
         {
           "nom": "Country Horse",
@@ -220,17 +218,16 @@
             "website": "https://www.country-horse.com/",
             "instagram": "https://www.instagram.com/country_horse_corse/"
           },
-          "photo": "/IMG_activite/country_horse.png"
+          "photo": "/IMG_activite/country_horse.jpg"
         },
         {
           "nom": "Écuries de l'Oso",
           "description": "Randonnées à cheval près de Lecci",
           "urls": {
-            "website": "https://www.les-ecuries-de-loso.fr",
-            "instagram": "https://www.instagram.com/explore/locations/241322186334054/les-cavaliers-des-ecuries-de-loso/?hl=fr",
+            "instagram": "https://www.instagram.com/ecuriesdeloso/",
             "facebook": "https://www.facebook.com/lescavaliersdesecuriesdeloso"
           },
-          "photo": "/IMG_activite/ecuries_de_l_oso.png"
+          "photo": "/IMG_activite/ecuries_de_l_oso.jpg"
         }
       ]
     },
@@ -245,7 +242,7 @@
             "facebook": "https://www.facebook.com/ines.cluset/",
             "website": "https://g.co/kgs/m4MhTgu"
           },
-          "photo": "/IMG_activite/ines_cluset.png"
+          "photo": "/IMG_activite/ines_cluset.jpg"
         }
       ]
     },
@@ -257,7 +254,7 @@
           "description": "Visite d'élevage de porcs corses",
           "urls": {
             "instagram": "https://www.instagram.com/uporcuranger?igsh=MThobW9kYjRhM3ZtYg==",
-            "facebook": "https://www.facebook.com/share/1CcVLqxoAN/?mibextid=wwXIfr",
+            "facebook": "https://www.facebook.com/uporcuranger",
             "website": "https://uporcuranger.com/"
           },
           "photo": "/IMG_activite/u_porcu_ranger.jpg"
@@ -267,7 +264,7 @@
           "description": "Source d'eau chaude thermale",
           "urls": {
             "instagram": "https://www.instagram.com/domainerosadecaldane?igsh=MW8xM2c4eXhlaG12dg==",
-            "facebook": "https://www.facebook.com/share/14YgLNi9N3k/?mibextid=wwXIfr",
+            "facebook": "https://www.facebook.com/domaine.rosadecaldane",
             "website": "https://www.hotelresidence-caldane.com/"
           },
           "photo": "/IMG_activite/rosa_de_caldane.JPG"
@@ -285,37 +282,37 @@
             "website": "https://www.portovecchio-tourisme.corsica/",
             "facebook": "https://www.facebook.com/PORTOVECCHIO"
           },
-          "photo": "/IMG_activite/porto_vecchio.png"
+          "photo": "/IMG_activite/porto_vecchio.jpg"
         },
         {
           "nom": "Bonifacio",
           "description": "Bunifaziu",
           "urls": {
             "instagram": "https://www.instagram.com/bonifaciotourisme/",
-            "website": "https://www.bonifacio.fr/",
+            "website": "https://bonifacio.fr/",
             "facebook": "https://www.facebook.com/bonifaciotourisme"
           },
-          "photo": "/IMG_activite/bonifacio.png"
+          "photo": "/IMG_activite/bonifacio.jpg"
         },
         {
           "nom": "Saint-Lucie",
           "description": "Santa Lucia",
           "urls": {
             "instagram": "https://www.instagram.com/zonzasantaluciatourisme/",
-            "website": "https://zonza-saintelucie.com/",
+            "website": "https://www.zonza-saintelucie.com/",
             "facebook": "https://www.facebook.com/zonzasantaluciatourismecorse/?fref=ts"
           },
-          "photo": "/IMG_activite/saint_lucie.png"
+          "photo": "/IMG_activite/saint_lucie.jpg"
         },
         {
           "nom": "Lecci",
           "description": "Lecci",
           "urls": {
             "instagram": "https://www.instagram.com/lecci.tourisme/",
-            "website": "http://www.lecci-sudcorse.com/",
+            "website": "https://www.portovecchio-tourisme.corsica/lecci/",
             "facebook": "https://www.facebook.com/otlecci"
           },
-          "photo": "/IMG_activite/lecci.png"
+          "photo": "/IMG_activite/lecci.jpg"
         }
       ]
     }

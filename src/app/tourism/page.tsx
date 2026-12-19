@@ -5,6 +5,14 @@ import LocationDetails from "../component/LocationDetails";
 import locationsData from "../../data/locations.json";
 import activities from "../../data/activites.json";
 import ActiviteCard from "../component/ActiviteCard";
+import { pageMetadata } from "../seo";
+
+export const metadata = pageMetadata({
+  title: "Lieux et activités autour de Porto-Vecchio",
+  description:
+    "Bonifacio, l’Ospedale, le Lion de Roccapina, les plages… Les lieux incontournables, restaurants et activités à découvrir autour de Porto-Vecchio.",
+  path: "/tourism",
+});
 
 interface Activite {
   nom: string;
@@ -34,6 +42,7 @@ export default function Home() {
           width={1920}
           height={1080}
           priority
+          fetchPriority="high"
           className="object-cover w-full h-full filter brightness-50 blur-sm scale-110"
         />
       </div>
@@ -53,7 +62,7 @@ export default function Home() {
         <p className="text-white md:hidden">autour du Studio Mazzetta</p>
       </div>
 
-      <div className="w-screen overflow-scroll px-7 md:px-[100px] xl:px-[200px]">
+      <div className="w-full overflow-scroll px-7 md:px-[100px] xl:px-[200px]">
         <div className="flex space-x-[25px] xl:space-x-[50px] items-center w-min">
           <LocationCard
             title="Porto-Vecchio"
@@ -96,7 +105,7 @@ export default function Home() {
           />
         </div>
       </div>
-      <div className="bg-white max-xl:px-8 xl:w-[1270px] 2xl:w-[1350px] min-h-screen rounded-lg py-16 max-xl:pb-4 mt-[200px] sm:mt-[400px] xl:mt-[200px]">
+      <div className="bg-white max-xl:px-8 max-[359px]:px-2.5 xl:w-[1270px] 2xl:w-[1350px] min-h-screen rounded-lg py-16 max-xl:pb-4 mt-[200px] sm:mt-[400px] xl:mt-[200px]">
         <h2 className={`${amita.className} text-2xl md:text-4xl text-center text-black`}>
           Les lieux incontournables
         </h2>

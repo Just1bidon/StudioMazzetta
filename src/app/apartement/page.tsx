@@ -6,6 +6,14 @@ import CardInfos from "../component/CardInfos+Photos";
 import CheckItem from "../component/CheckItem";
 import Button from "../component/Button";
 import { AIRBNB_URL } from "../constants";
+import { pageMetadata } from "../seo";
+
+export const metadata = pageMetadata({
+  title: "L’appartement 3 étoiles avec terrasse",
+  description:
+    "Studio climatisé de 32 m², classé 3 étoiles, pour 2 personnes : cuisine équipée, terrasse avec vue montagne, wifi et garage. Photos et équipements.",
+  path: "/apartement",
+});
 
 export default function Home() {
   // definition des variables
@@ -87,10 +95,7 @@ export default function Home() {
     "/IMG_appart/IMG_4199.jpg",
   ];
 
-  const espaceChambrePhotos = [
-    "/IMG_appart/IMG_3686.jpg",
-    "/IMG_appart/IMG_3686.jpg",
-  ];
+  const espaceChambrePhotos = ["/IMG_appart/IMG_3686.jpg"];
 
   const items = [
     <>
@@ -141,6 +146,7 @@ export default function Home() {
           width={1920}
           height={1080}
           priority
+          fetchPriority="high"
           className="object-cover w-full h-full filter brightness-50 blur-sm scale-110"
         />
       </div>

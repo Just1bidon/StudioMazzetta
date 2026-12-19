@@ -3,10 +3,23 @@ import CardLarge from "./component/CardLarge";
 import { amita } from "@/app/fonts";
 import Image from "next/image";
 import CardQuote from "./component/CardQuote";
+import { HOME_DESCRIPTION, HOME_TITLE, lodgingJsonLd, pageMetadata } from "./seo";
+
+export const metadata = pageMetadata({
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  path: "/",
+});
 
 export default function Home() {
   return (
     <div className="flex flex-col items-center min-h-screen gap-[220px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(lodgingJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Image
           src="/IMG_appart/IMG_3667.jpg"
@@ -14,6 +27,7 @@ export default function Home() {
           width={1920}
           height={1080}
           priority
+          fetchPriority="high"
           className="object-cover w-full h-full filter brightness-50 blur-sm scale-110"
         />
       </div>
