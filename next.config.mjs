@@ -14,8 +14,12 @@ const nextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   // Ajustements Webpack pour pnpm et symlinks afin d'éviter
-  // "Unable to snapshot resolve dependencies" en dev
+  // "Unable to snapshot resolve dependencies" en dev.
+  // Limités au développement : en production, `resolve.symlinks = false`
+  // fait refuser le paquet par Vercel ("invalid deployment package").
   webpack: (config, { dev }) => {
+    if (!dev) return config;
+
     // Évite la résolution via symlinks (pnpm)
     config.resolve = config.resolve || {};
     config.resolve.symlinks = false;
@@ -37,9 +41,7 @@ const nextConfig = {
     config.snapshot.immutablePaths = immutable;
 
     // Désactive le cache en DEV pour contourner l'avertissement de snapshot
-    if (dev || process.env.WEBPACK_DISABLE_CACHE === '1') {
-      config.cache = false;
-    }
+    config.cache = false;
 
     return config;
   },
