@@ -51,6 +51,18 @@ function Tile({
   );
 }
 
+// « +N » visible, complété pour les lecteurs d'écran.
+function More({ count }: { count: number }) {
+  return (
+    <>
+      +{count}
+      <span className="sr-only">
+        {count > 1 ? " autres photos" : " autre photo"}
+      </span>
+    </>
+  );
+}
+
 function Photo({ src, index, sizes }: { src: string; index: number; sizes: string }) {
   return (
     <Image
@@ -168,8 +180,7 @@ export default function GridPhotos({ photos }: GridPhotosProps) {
                 className="w-[145px] h-[145px] flex items-center justify-center bg-[#243662] text-[#FFFFFF] text-[38px] font-medium cursor-pointer"
                 onOpen={open(2)}
               >
-                +{photos.length - 2}
-                <span className="sr-only"> autres photos</span>
+                <More count={photos.length - 2} />
               </Tile>
             </div>
           </div>
@@ -209,9 +220,12 @@ export default function GridPhotos({ photos }: GridPhotosProps) {
               className="w-[145px] h-[145px] flex items-center justify-center bg-[#243662] text-[#FFFFFF] text-[38px] font-medium cursor-pointer"
               onOpen={open(3)}
             >
-              <span className="md:hidden">+{photos.length - 2}</span>
-              <span className="max-md:hidden">+{photos.length - 3}</span>
-              <span className="sr-only"> autres photos</span>
+              <span className="md:hidden">
+                <More count={photos.length - 2} />
+              </span>
+              <span className="max-md:hidden">
+                <More count={photos.length - 3} />
+              </span>
             </Tile>
           </div>
         </div>
