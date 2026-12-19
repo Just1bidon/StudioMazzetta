@@ -31,8 +31,17 @@ export default function Carousel({
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     dialogRef.current?.focus();
-    return () => previouslyFocused?.focus();
+    return () => previouslyFocused?.focus({ preventScroll: true });
   }, []);
+
+  // Si la flèche qui avait le focus disparaît (première ou dernière photo),
+  // le focus revient sur la galerie au lieu de partir sur la page.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.contains(document.activeElement)) {
+      dialog.focus({ preventScroll: true });
+    }
+  }, [index]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -51,10 +60,14 @@ export default function Carousel({
         const first = buttons[0];
         const last = buttons[buttons.length - 1];
         const active = document.activeElement;
-        if (event.shiftKey && (active === first || active === dialogRef.current)) {
+        const outside =
+          !active ||
+          active === dialogRef.current ||
+          !dialogRef.current.contains(active);
+        if (event.shiftKey && (active === first || outside)) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && active === last) {
+        } else if (!event.shiftKey && (active === last || outside)) {
           event.preventDefault();
           first.focus();
         }

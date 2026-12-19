@@ -15,8 +15,8 @@ type GridPhotosProps = {
 const SIZES_SQUARE_305 = "540px"; // 305x305 (md et +)
 const SIZES_WIDE_300 = "300px"; // 300x145 et 300x150
 const SIZES_SQUARE_145 = "256px"; // 145x145
-const SIZES_SINGLE = "(min-width: 768px) 600px, 400px"; // 620x305 / 305x305
-const SIZES_PAIR = "(min-width: 768px) 400px, 300px"; // 305x305 / 300x145-150
+const SIZES_SINGLE = "(min-width: 768px) 620px, 540px"; // 620x305 / 305x305
+const SIZES_PAIR = "(min-width: 768px) 540px, 300px"; // 305x305 / 300x145-150
 
 // Ouvre la galerie au clic, ou au clavier avec Entrée ou Espace.
 function Tile({
@@ -26,7 +26,7 @@ function Tile({
   children,
 }: {
   className: string;
-  label: string;
+  label?: string;
   onOpen: () => void;
   children: ReactNode;
 }) {
@@ -90,7 +90,7 @@ export default function GridPhotos({ photos }: GridPhotosProps) {
     return (
       <>
         <Tile
-          className="relative w-[305px] md:w-[620px] h-[305px] cursor-pointer"
+          className="relative w-[305px] max-[359px]:w-[300px] md:w-[620px] h-[305px] cursor-pointer"
           label={label(0)}
           onOpen={open(0)}
         >
@@ -166,10 +166,10 @@ export default function GridPhotos({ photos }: GridPhotosProps) {
               </Tile>
               <Tile
                 className="w-[145px] h-[145px] flex items-center justify-center bg-[#243662] text-[#FFFFFF] text-[38px] font-medium cursor-pointer"
-                label="Voir toutes les photos"
                 onOpen={open(2)}
               >
                 +{photos.length - 2}
+                <span className="sr-only"> autres photos</span>
               </Tile>
             </div>
           </div>
@@ -207,11 +207,11 @@ export default function GridPhotos({ photos }: GridPhotosProps) {
             </Tile>
             <Tile
               className="w-[145px] h-[145px] flex items-center justify-center bg-[#243662] text-[#FFFFFF] text-[38px] font-medium cursor-pointer"
-              label="Voir toutes les photos"
               onOpen={open(3)}
             >
               <span className="md:hidden">+{photos.length - 2}</span>
               <span className="max-md:hidden">+{photos.length - 3}</span>
+              <span className="sr-only"> autres photos</span>
             </Tile>
           </div>
         </div>

@@ -19,9 +19,9 @@ export default function CardInfos({
   const words = title.split(" ");
 
   return (
-    <div className="relative w-min xl:w-[1225px] py-[25px] px-6 xl:px-[50px] flex flex-col lg:flex-row gap-[20px] xl:gap-[50px]">
+    <div className="relative w-min xl:w-[1225px] py-[25px] px-6 max-[359px]:px-2.5 xl:px-[50px] flex flex-col lg:flex-row gap-[20px] xl:gap-[50px]">
       <div
-        className="absolute top-0 left-0 bg-[#243662] w-2 transform -translate-x-6 translate-y-2"
+        className="absolute top-0 left-0 bg-[#243662] w-2 transform -translate-x-6 max-[359px]:translate-x-0 translate-y-2"
         style={{ height: barHeight }}
       ></div>
       <div className="xl:w-[460px]">
