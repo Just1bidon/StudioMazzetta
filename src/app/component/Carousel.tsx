@@ -1,7 +1,18 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  type MouseEvent,
+  type SyntheticEvent,
+} from "react";
 import Image from "next/image";
+
+// Même valeur pour la photo affichée et les photos préchargées, pour que le
+// navigateur réutilise exactement le même fichier.
+const SIZES = "(min-width: 1280px) 1024px, 80vw";
 
 type CarouselProps = {
   photos: string[];
@@ -17,6 +28,24 @@ export default function Carousel({
   const [index, setIndex] = useState(currentIndex);
   const lastIndex = photos.length - 1;
   const dialogRef = useRef<HTMLDivElement>(null);
+  // Rapport largeur / hauteur de chaque photo, connu une fois chargée.
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+
+  const rememberRatio =
+    (src: string) => (event: SyntheticEvent<HTMLImageElement>) => {
+      const { naturalWidth, naturalHeight } = event.currentTarget;
+      if (!naturalWidth || !naturalHeight) return;
+      setRatios((prev) =>
+        prev[src] ? prev : { ...prev, [src]: naturalWidth / naturalHeight }
+      );
+    };
+
+  // Un clic en dehors de la photo et des boutons ferme la galerie.
+  const onBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (!(event.target as HTMLElement).closest("img, button")) {
+      closeCarousel();
+    }
+  };
 
   const goToNext = useCallback(() => {
     setIndex((prevIndex) => Math.min(prevIndex + 1, lastIndex));
@@ -85,6 +114,13 @@ export default function Carousel({
     return <div>Aucune image disponible.</div>;
   }
 
+  const src = photos[index];
+  const ratio = ratios[src];
+  // Photos voisines chargées à l'avance : le passage à la suivante est immédiat.
+  const neighbours = [index - 1, index + 1, index + 2]
+    .filter((i) => i >= 0 && i <= lastIndex)
+    .map((i) => photos[i]);
+
   return (
     <div
       ref={dialogRef}
@@ -93,6 +129,7 @@ export default function Carousel({
       role="dialog"
       aria-modal="true"
       aria-label="Galerie de photos"
+      onClick={onBackdropClick}
     >
       {/* Croix pour fermer */}
       <button
@@ -105,16 +142,47 @@ export default function Carousel({
 
       {/* Image actuelle avec utilisation de la balise Image de Next.js */}
       <div className="relative w-4/5 h-[70vh] max-w-5xl flex justify-center items-center">
-        <div className="relative w-full h-full">
+        {/* Une fois la forme de la photo connue, le cadre prend exactement sa
+            taille : les coins arrondis suivent alors les bords de la photo. */}
+        <div
+          className={
+            ratio
+              ? "relative rounded-lg overflow-hidden"
+              : "relative w-full h-full"
+          }
+          style={
+            ratio
+              ? { width: `min(100%, calc(70vh * ${ratio}))`, aspectRatio: ratio }
+              : undefined
+          }
+        >
           <Image
-            src={photos[index]}
+            src={src}
             alt={`Photo ${index + 1}`}
             fill
-            sizes="(min-width: 1280px) 1024px, 80vw"
-            style={{ objectFit: "contain" }}
-            className="rounded-lg"
+            sizes={SIZES}
+            style={{ objectFit: ratio ? "cover" : "contain" }}
+            onLoad={rememberRatio(src)}
           />
         </div>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="absolute w-0 h-0 overflow-hidden opacity-0 pointer-events-none"
+      >
+        {neighbours.map((n) => (
+          <div key={n} className="relative w-0 h-0">
+            <Image
+              src={n}
+              alt=""
+              fill
+              sizes={SIZES}
+              loading="eager"
+              onLoad={rememberRatio(n)}
+            />
+          </div>
+        ))}
       </div>
 
       {/* Flèche gauche - visible seulement si on n'est pas à la première image */}

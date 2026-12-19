@@ -90,9 +90,10 @@ export default function Home() {
     "/IMG_appart/IMG_4196.jpg",
     "/IMG_appart/IMG_4197.jpg",
     "/IMG_appart/IMG_4198.jpg",
-    "/IMG_appart/IMG_3679.jpg",
+    "/IMG_appart/IMG_3682.jpg",
     "/IMG_appart/IMG_3673.jpg",
     "/IMG_appart/IMG_4199.jpg",
+    "/IMG_appart/IMG_3862.jpg",
   ];
 
   const espaceChambrePhotos = ["/IMG_appart/IMG_3686.jpg"];
